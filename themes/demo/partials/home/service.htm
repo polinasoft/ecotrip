@@ -1,0 +1,212 @@
+<section class="section soft-section section-overlap service-split py-macro px-margin-desktop bg-surface" id="services">
+    <div class="max-w-max-width mx-auto">
+        <div class="service-heading text-center mb-16">
+            <span class="service-eyebrow">DỊCH VỤ ECO TRIPS</span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Dịch vụ của Eco Trips</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Chúng tôi cung cấp các giải pháp du lịch đa dạng, đáp ứng nhu cầu trải nghiệm thiên nhiên trọn vẹn và an toàn.</p>
+        </div>
+
+        <div class="service-flip-grid grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-5">
+            {% set fallbackTypes = [
+                { code: 'apartment', name: 'Căn hộ du lịch' },
+                { code: 'hotel_room', name: 'Phòng khách sạn / resort' },
+                { code: 'tour', name: 'Tour 3 đảo' },
+                { code: 'ticket', name: 'Vé tham quan' }
+            ] %}
+
+            {% set types = (serviceTypes is defined and serviceTypes|length) ? serviceTypes : fallbackTypes %}
+
+            {% set iconMap = {
+                apartment: 'apartment',
+                hotel_room: 'hotel',
+                tour: 'sailing',
+                ticket: 'local_activity'
+            } %}
+
+            {% set toneMap = {
+                apartment: 'text-primary',
+                hotel_room: 'text-tertiary',
+                tour: 'text-primary',
+                ticket: 'text-tertiary'
+            } %}
+
+            {% set fallbackImageMap = {
+                apartment: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=800&auto=format&fit=crop',
+                hotel_room: 'https://images.unsplash.com/photo-1582719478250-c89402bb17cb?q=80&w=800&auto=format&fit=crop',
+                tour: 'https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?q=80&w=800&auto=format&fit=crop',
+                ticket: 'https://images.unsplash.com/photo-1533130061792-64b345e4a833?q=80&w=800&auto=format&fit=crop'
+            } %}
+
+            {% for type in types %}
+                {% set code = attribute(type, 'code') %}
+                {% set name = attribute(type, 'name') %}
+                {% set bg = type.background_image ? type.background_image.path : (fallbackImageMap[code]|default(fallbackImageMap['apartment'])) %}
+                {% set icon = iconMap[code]|default('travel_explore') %}
+                {% set tone = toneMap[code]|default('text-primary') %}
+                {% set href = activeLocale is defined ? ('service-category'|page({ type: code })|localeUrl(activeLocale)) : ('service-category'|page({ type: code })) %}
+
+                <article class="service-flip-card group relative overflow-hidden rounded-[28px] shadow-ambient hover:shadow-float h-[420px] sm:h-[470px] lg:h-[520px]">
+                    <img
+                        alt="{{ name }}"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        src="{{ bg }}"
+                    />
+                    <div class="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-white via-white/50 to-transparent"></div>
+                    <div class="absolute inset-x-0 bottom-0 z-10 p-6">
+                        <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white/90 {{ tone }} shadow-sm mb-4">
+                            <span class="material-symbols-outlined text-[24px]">{{ icon }}</span>
+                        </div>
+                        <h3 class="font-title-md text-title-md text-on-surface leading-tight">{{ name }}</h3>
+                    </div>
+                    <a class="absolute inset-0 z-20" href="{{ href }}" aria-label="{{ name }}"></a>
+                </article>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+<style>
+    #services {
+        /* Dùng svh để không bị giật khi thanh địa chỉ mobile co giãn */
+        --service-mobile-height: min(72svh, 540px);
+    }
+
+    #services .service-flip-grid {
+        perspective: 1800px;
+        transform-style: preserve-3d;
+    }
+
+    @media (max-width: 1023px) {
+        #services .service-flip-grid {
+            display: block;
+            position: relative;
+            height: var(--service-mobile-height);
+            max-width: 460px;
+            margin-inline: auto;
+        }
+
+        #services .service-flip-card {
+            position: absolute;
+            inset: 0;
+            margin-bottom: 0;
+            height: var(--service-mobile-height);
+            transform-origin: left center;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+            pointer-events: none; /* Mặc định tắt click */
+        }
+    }
+
+    @media (min-width: 1024px) {
+        #services .service-flip-card {
+            opacity: 1;
+            transform: none;
+            position: relative;
+            margin-bottom: 0;
+            height: 520px;
+            z-index: auto;
+            pointer-events: auto;
+        }
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<script>
+    (function () {
+        if (window.__ecoServiceGsapInit) return;
+        window.__ecoServiceGsapInit = true;
+
+        function runWhenGsapReady(callback) {
+            if (window.gsap && window.ScrollTrigger) {
+                callback();
+                return;
+            }
+            var retries = 0;
+            var timer = setInterval(function () {
+                retries += 1;
+                if (window.gsap && window.ScrollTrigger) {
+                    clearInterval(timer);
+                    callback();
+                }
+                if (retries > 40) clearInterval(timer);
+            }, 120);
+        }
+
+        runWhenGsapReady(function () {
+            var section = document.querySelector('#services');
+            var grid = document.querySelector('#services .service-flip-grid');
+            var cards = gsap.utils.toArray('#services .service-flip-card');
+
+            if (!section || !grid || !cards.length) return;
+
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // CỰC KỲ QUAN TRỌNG TRÊN MOBILE: Bỏ qua việc tính lại tọa độ khi thanh địa chỉ co giãn
+            ScrollTrigger.config({ ignoreMobileResize: true });
+
+            var mm = gsap.matchMedia();
+
+            // Desktop
+            mm.add('(min-width: 1024px)', function () {
+                ScrollTrigger.getAll().forEach(function (trigger) {
+                    if (trigger.vars && trigger.vars.id === 'services-mobile-flip') trigger.kill();
+                });
+                gsap.set(cards, { clearProps: 'all' });
+            });
+
+            // Mobile
+            mm.add('(max-width: 1023px)', function () {
+                
+                cards.forEach(function (card, index) {
+                    gsap.set(card, {
+                        zIndex: cards.length - index,
+                        opacity: index === 0 ? 1 : 0,
+                        rotationY: 0,
+                        scale: index === 0 ? 1 : 0.9,
+                        pointerEvents: index === 0 ? 'auto' : 'none' // Chỉ thẻ đầu nhận click
+                    });
+                });
+
+                var tl = gsap.timeline({
+                    defaults: { ease: 'none' },
+                    scrollTrigger: {
+                        id: 'services-mobile-flip',
+                        trigger: grid, 
+                        start: 'center center', 
+                        end: '+=' + (cards.length * 100) + '%',
+                        pin: true,
+                        anticipatePin: 1, // Chuẩn bị ghim từ trước để chống giật frame đầu
+                        scrub: 1, 
+                        invalidateOnRefresh: true,
+                    }
+                });
+
+                for (var i = 0; i < cards.length - 1; i += 1) {
+                    tl.to(cards[i], {
+                        rotationY: -100, 
+                        opacity: 0,
+                        xPercent: -10,
+                        pointerEvents: 'none', // Tắt click khi thẻ trôi đi
+                        duration: 1,
+                        ease: "power1.inOut"
+                    }, i)
+                    .to(cards[i + 1], {
+                        opacity: 1,
+                        scale: 1,
+                        pointerEvents: 'auto', // Bật click cho thẻ mới hiện lên
+                        duration: 1,
+                        ease: "power1.inOut"
+                    }, i);
+                }
+
+                return function () {
+                    tl.kill();
+                    gsap.set(cards, { clearProps: 'all' });
+                };
+            });
+        });
+    })();
+</script>

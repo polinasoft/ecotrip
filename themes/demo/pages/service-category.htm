@@ -1,0 +1,237 @@
+title = "Danh mục dịch vụ - Eco Trips"
+url = "/service-category/:type"
+layout = "ecotrip"
+meta_description = "Danh mục dịch vụ của Eco Trips."
+==
+use Ecotrip\Booking\Models\Service;
+use Ecotrip\Booking\Models\ServiceType;
+
+function onStart()
+{
+    $typeCode = $this->param('type');
+
+    $serviceType = ServiceType::query()
+        ->where('code', $typeCode)
+        ->first();
+
+    $services = Service::query()
+        ->where('status', 'published')
+        ->where('service_type', $typeCode)
+        ->orderByDesc('is_featured')
+        ->orderByDesc('id')
+        ->paginate(12);
+
+    $this['typeCode'] = $typeCode;
+    $this['serviceType'] = $serviceType;
+    $this['services'] = $services;
+}
+==
+<main class="main-flow pt-24 pb-24">
+    <div class="max-w-max-width mx-auto px-margin-desktop">
+        <div class="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
+            <a class="hover:opacity-80 transition-opacity" href="{{ 'home'|page|localeUrl(activeLocale) }}">Trang chủ</a>
+            <span>/</span>
+            <span class="text-on-surface">{{ (serviceType ? serviceType.name : 'Danh mục dịch vụ')|upper }}</span>
+        </div>
+
+        <h1 class="font-headline-lg text-headline-lg text-on-surface mb-10">
+            {{ serviceType ? serviceType.name|upper : 'DANH MỤC DỊCH VỤ' }}
+        </h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <aside class="lg:col-span-3">
+                <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-[20px] p-5 shadow-ambient">
+                    <div class="font-title-md text-title-md text-on-surface mb-4">Bộ lọc</div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="font-body-md text-body-md text-on-surface mb-2">Khởi hành</div>
+                            <select class="w-full h-11 px-3 rounded-[12px] border border-outline-variant/40 bg-white text-on-surface">
+                                <option>Chọn khởi hành</option>
+                                <option>TP.HCM</option>
+                                <option>Hà Nội</option>
+                                <option>Đà Nẵng</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="font-body-md text-body-md text-on-surface mb-2">Điểm đến</div>
+                            <select class="w-full h-11 px-3 rounded-[12px] border border-outline-variant/40 bg-white text-on-surface">
+                                <option>Chọn điểm đến</option>
+                                <option>Miền Tây</option>
+                                <option>Phú Quốc</option>
+                                <option>Nha Trang</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="font-body-md text-body-md text-on-surface mb-2">Dòng tour</div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button class="h-10 rounded-[12px] border border-outline-variant/40 bg-white text-on-surface hover:shadow-ambient transition-all">Cao cấp</button>
+                                <button class="h-10 rounded-[12px] border border-outline-variant/40 bg-white text-on-surface hover:shadow-ambient transition-all">Tiêu chuẩn</button>
+                                <button class="h-10 rounded-[12px] border border-outline-variant/40 bg-white text-on-surface hover:shadow-ambient transition-all">Tiết kiệm</button>
+                                <button class="h-10 rounded-[12px] border border-outline-variant/40 bg-white text-on-surface hover:shadow-ambient transition-all">Giá tốt</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="font-body-md text-body-md text-on-surface mb-2">Chọn mức giá</div>
+                            <div class="space-y-2 text-on-surface">
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" />
+                                    <span>Dưới 2 triệu</span>
+                                </label>
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" />
+                                    <span>Từ 2 triệu - 4 triệu</span>
+                                </label>
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" />
+                                    <span>Từ 4 triệu - 7 triệu</span>
+                                </label>
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" />
+                                    <span>Từ 7 triệu - 13 triệu</span>
+                                </label>
+                                <label class="flex items-center gap-2">
+                                    <input type="checkbox" />
+                                    <span>Trên 13 triệu</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="lg:col-span-9">
+                <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between mb-6">
+                    <div class="text-on-surface-variant">
+                        {% set total = services ? services.total : 0 %}
+                        Hiển thị <span class="text-on-surface font-medium">1 - {{ total > 0 ? (total > 12 ? 12 : total) : 0 }}</span> trong tổng số <span class="text-on-surface font-medium">{{ total }}</span> dịch vụ
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-on-surface-variant">Sắp xếp:</div>
+                        <select class="h-10 px-3 rounded-[12px] border border-outline-variant/40 bg-white text-on-surface">
+                            <option>Thứ tự</option>
+                            <option>Mới nhất</option>
+                            <option>Giá tăng dần</option>
+                            <option>Giá giảm dần</option>
+                        </select>
+                    </div>
+                </div>
+
+                {% set demoItems = [
+                    {
+                        badge: 'Bán chạy',
+                        discount: '-12%',
+                        title: 'TOUR SÀI GÒN - CẦN THƠ 1 NGÀY. TỰ HÁI TRÁI CÂY TẠI VƯỜN.',
+                        meta: 'SGN - CẦN THƠ - CHỢ NỔI CÁI RĂNG - VƯỜN TRÁI CÂY',
+                        stars: 4,
+                        reviews: 19,
+                        image: 'https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=1200&auto=format&fit=crop'
+                    },
+                    {
+                        badge: '',
+                        discount: '-9%',
+                        title: 'TOUR THAM QUAN MỸ THO - VƯỜN TRÁI CÂY - BẾN TRE 1 NGÀY GIÁ RẺ',
+                        meta: 'SGN - MỸ THO - VƯỜN TRÁI CÂY - BẾN TRE - SGN',
+                        stars: 4,
+                        reviews: 7,
+                        image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop'
+                    },
+                    {
+                        badge: '',
+                        discount: '-18%',
+                        title: 'TOUR MIỀN TÂY ĐỒNG THÁP - LÀNG HOA SA ĐÉC - HAPPY LAND',
+                        meta: 'SGN - ĐỒNG THÁP - LÀNG HOA SA ĐÉC - HAPPY LAND',
+                        stars: 4,
+                        reviews: 2,
+                        image: 'https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?q=80&w=1200&auto=format&fit=crop'
+                    }
+                ] %}
+
+                {% if services and services|length %}
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+                        {% for item in services %}
+                            {% set cover = item.gallery|first %}
+                            {% set displayPrice = item.sale_price ?: item.base_price %}
+                            <article class="bg-surface-container-lowest rounded-[16px] overflow-hidden shadow-ambient border border-outline-variant/30 hover:shadow-float transition-all duration-300">
+                                <a class="relative block aspect-[4/3] overflow-hidden" href="#">
+                                    {% if cover %}
+                                        <img alt="{{ item.name }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" src="{{ cover.path }}" />
+                                    {% else %}
+                                        <img alt="{{ item.name }}" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop" />
+                                    {% endif %}
+                                    {% if item.sale_price and item.base_price and item.base_price > 0 %}
+                                        {% set pct = ((1 - (item.sale_price / item.base_price)) * 100)|round(0, 'floor') %}
+                                        <div class="absolute right-3 top-3 bg-error text-white text-xs font-semibold px-2 py-1 rounded-[10px]">-{{ pct }}%</div>
+                                    {% endif %}
+                                    {% if item.is_featured %}
+                                        <div class="absolute left-3 top-3 bg-primary text-on-primary text-xs font-semibold px-2 py-1 rounded-[10px]">Nổi bật</div>
+                                    {% endif %}
+                                </a>
+                                <div class="p-4">
+                                    <h3 class="font-title-md text-title-md text-on-surface line-clamp-2 mb-2">{{ item.name }}</h3>
+                                    <div class="text-on-surface-variant text-sm line-clamp-2 mb-3">{{ item.city ?: item.service_type }}</div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-1 text-amber-500">
+                                            <span>★★★★★</span>
+                                            <span class="text-on-surface-variant text-sm">({{ item.rating_count ?: 0 }})</span>
+                                        </div>
+                                        <div class="text-on-surface font-semibold">
+                                            {% if displayPrice %}
+                                                {{ displayPrice|number_format(0, ',', '.') }}đ
+                                            {% else %}
+                                                Liên hệ
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+
+                    {% if services.lastPage > 1 %}
+                        <div class="mt-10">
+                            {{ services.render|raw }}
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+                        {% for item in demoItems %}
+                            <article class="bg-surface-container-lowest rounded-[16px] overflow-hidden shadow-ambient border border-outline-variant/30 hover:shadow-float transition-all duration-300">
+                                <a class="relative block aspect-[4/3] overflow-hidden" href="#">
+                                    <img alt="{{ item.title }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" src="{{ item.image }}" />
+                                    {% if item.badge %}
+                                        <div class="absolute left-3 top-3 bg-error text-white text-xs font-semibold px-2 py-1 rounded-[10px]">{{ item.badge }}</div>
+                                    {% endif %}
+                                    {% if item.discount %}
+                                        <div class="absolute right-3 top-3 bg-error text-white text-xs font-semibold px-2 py-1 rounded-[10px]">{{ item.discount }}</div>
+                                    {% endif %}
+                                </a>
+                                <div class="p-4">
+                                    <h3 class="font-title-md text-title-md text-on-surface line-clamp-2 mb-2">{{ item.title }}</h3>
+                                    <div class="text-on-surface-variant text-sm line-clamp-2 mb-3">{{ item.meta }}</div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="text-amber-500">
+                                            {% for i in 1..item.stars %}★{% endfor %}
+                                            {% for i in (item.stars + 1)..5 %}☆{% endfor %}
+                                        </div>
+                                        <div class="text-on-surface-variant text-sm">({{ item.reviews }})</div>
+                                    </div>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+</main>
+
+<style>
+    .main-flow section {
+        position: relative;
+        z-index: 999 !important;
+    }
+</style>

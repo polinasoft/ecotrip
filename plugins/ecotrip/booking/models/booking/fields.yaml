@@ -1,0 +1,216 @@
+fields:
+    service:
+        label: Dịch vụ
+        type: relation
+        nameFrom: name
+        span: full
+
+    service_type:
+        label: Loại dịch vụ
+        type: dropdown
+        span: left
+
+    status:
+        label: Trạng thái booking
+        type: dropdown
+        span: right
+
+    customer_name:
+        label: Họ tên
+        type: text
+        span: left
+
+    customer_phone:
+        label: Số điện thoại
+        type: text
+        span: right
+
+    customer_email:
+        label: Email
+        type: text
+        span: left
+
+    customer_nationality:
+        label: Quốc tịch
+        type: text
+        span: right
+
+    notes:
+        label: Ghi chú khách
+        type: textarea
+        size: tiny
+        span: full
+
+tabs:
+    fields:
+        checkin_date:
+            tab: Lưu trú
+            label: Ngày check-in
+            type: datepicker
+            mode: date
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment][hotel_room]
+
+        checkout_date:
+            tab: Lưu trú
+            label: Ngày check-out
+            type: datepicker
+            mode: date
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment][hotel_room]
+
+        nights:
+            tab: Lưu trú
+            label: Số đêm
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment][hotel_room]
+
+        adults:
+            tab: Lưu trú
+            label: Người lớn
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment][hotel_room]
+
+        children:
+            tab: Lưu trú
+            label: Trẻ em
+            type: number
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment][hotel_room]
+
+        use_date:
+            tab: Tour / Vé
+            label: Ngày sử dụng
+            type: datepicker
+            mode: date
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour][ticket]
+
+        slot:
+            tab: Tour / Vé
+            label: Khung giờ / chuyến
+            type: text
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour][ticket]
+
+        quantity:
+            tab: Tour / Vé
+            label: Số lượng
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour][ticket]
+
+        pickup_point:
+            tab: Tour / Vé
+            label: Điểm đón (tour)
+            type: text
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+
+        payment_status:
+            tab: Thanh toán
+            label: Trạng thái thanh toán
+            type: dropdown
+            span: left
+
+        payment_method:
+            tab: Thanh toán
+            label: Phương thức
+            type: dropdown
+            span: right
+
+        transaction_id:
+            tab: Thanh toán
+            label: Transaction ID
+            type: text
+            span: full
+
+        subtotal:
+            tab: Thanh toán
+            label: Tạm tính
+            type: number
+            span: left
+
+        fees:
+            tab: Thanh toán
+            label: Phí
+            type: number
+            span: right
+
+        tax:
+            tab: Thanh toán
+            label: Thuế
+            type: number
+            span: left
+
+        discount:
+            tab: Thanh toán
+            label: Giảm giá
+            type: number
+            span: right
+
+        total:
+            tab: Thanh toán
+            label: Tổng tiền
+            type: number
+            span: left
+
+        deposit:
+            tab: Thanh toán
+            label: Đặt cọc
+            type: number
+            span: right
+
+        balance:
+            tab: Thanh toán
+            label: Còn lại
+            type: number
+            span: left
+
+        confirmation_code:
+            tab: Mã
+            label: Mã xác nhận
+            type: text
+            span: left
+
+        voucher_code:
+            tab: Mã
+            label: Voucher code
+            type: text
+            span: right
+
+        internal_notes:
+            tab: Nội bộ
+            label: Ghi chú nội bộ
+            type: textarea
+            size: small
+            span: full

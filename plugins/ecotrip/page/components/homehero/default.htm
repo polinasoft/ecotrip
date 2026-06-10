@@ -1,0 +1,59 @@
+<section class="section section-gradient section-wave-bottom hero-split relative w-full min-h-[85vh] flex items-center justify-center pt-20 pb-macro px-margin-desktop overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img
+            alt="{{ hero.image_alt }}"
+            class="w-full h-full object-cover"
+            src="{{ heroImageUrl }}"
+        />
+        <div class="absolute inset-0 bg-gradient-hero mix-blend-multiply opacity-60"></div>
+        <div class="absolute inset-0 bg-surface/30 backdrop-blur-[2px]"></div>
+    </div>
+    <div class="relative z-10 max-w-max-width mx-auto flex flex-col items-center text-center text-on-primary">
+        <div class="flex gap-4 mb-8 flex-wrap justify-center">
+            {% if hero.badge_primary_text %}
+                <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#cccb31]/20 text-[#cccb31] backdrop-blur-md border border-[#cccb31]/30 font-label-sm text-label-sm uppercase tracking-wider">
+                    {% if hero.badge_primary_icon %}<span class="material-symbols-outlined text-[16px] mr-2">{{ hero.badge_primary_icon }}</span>{% endif %} {{ hero.badge_primary_text }}
+                </span>
+            {% endif %}
+            {% if hero.badge_secondary_text %}
+                <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-tertiary-fixed/20 text-tertiary-fixed backdrop-blur-md border border-tertiary-fixed/30 font-label-sm text-label-sm uppercase tracking-wider">
+                    {% if hero.badge_secondary_icon %}<span class="material-symbols-outlined text-[16px] mr-2">{{ hero.badge_secondary_icon }}</span>{% endif %} {{ hero.badge_secondary_text }}
+                </span>
+            {% endif %}
+        </div>
+        <h1 class="font-display-lg text-display-lg md:text-[64px] md:leading-[76px] text-white font-bold mb-6 max-w-4xl drop-shadow-lg">{{ hero.title }}</h1>
+        <p class="font-body-lg text-body-lg text-white/90 mb-10 max-w-2xl mx-auto drop-shadow-md">
+            {{ hero.description }}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+            {% if hero.primary_button_label %}
+                <a class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-primary text-white font-label-sm text-label-sm uppercase tracking-wider hover:shadow-float transition-all duration-300 hover:-translate-y-1" href="{{ hero.primary_button_url ?: '#tours' }}">
+                    {{ hero.primary_button_label }}
+                </a>
+            {% endif %}
+            {% if hero.secondary_button_label %}
+                <a class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white text-dark-blue font-label-sm text-label-sm uppercase tracking-wider hover:bg-surface-bright transition-all duration-300" href="{{ hero.secondary_button_url ?: '#contact' }}">
+                    {{ hero.secondary_button_label }}
+                </a>
+            {% endif %}
+        </div>
+        <div class="hero-proof">
+            {% if hero.stat_one_value or hero.stat_one_label %}
+                <span><strong>{{ hero.stat_one_value }}</strong> {{ hero.stat_one_label }}</span>
+            {% endif %}
+            {% if hero.stat_two_value or hero.stat_two_label %}
+                <span><strong>{{ hero.stat_two_value }}</strong> {{ hero.stat_two_label }}</span>
+            {% endif %}
+            {% if hero.stat_three_value or hero.stat_three_label %}
+                <span><strong>{{ hero.stat_three_value }}</strong> {{ hero.stat_three_label }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div aria-hidden="true" class="hero-wave-divider">
+        <svg preserveAspectRatio="none" viewBox="0 0 1440 140" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 60C95 45 170 48 254 60C353 74 420 74 513 58C620 40 724 34 843 45C958 56 1010 75 1114 62C1213 50 1298 40 1440 56V140H0V60Z" fill="#f7fbee"></path>
+            <path d="M72 49C174 39 240 64 342 63C456 62 540 31 658 34C792 38 873 66 1008 67C1134 68 1190 40 1336 46" fill="none" opacity="0.38" stroke="#181d15" stroke-linecap="round" stroke-width="1"></path>
+            <path d="M116 57C233 53 300 72 421 68C530 64 600 43 717 45C840 47 919 75 1048 76C1175 76 1240 55 1360 58" fill="none" opacity="0.26" stroke="#181d15" stroke-linecap="round" stroke-width="1"></path>
+        </svg>
+    </div>
+</section>

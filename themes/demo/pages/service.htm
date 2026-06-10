@@ -1,0 +1,107 @@
+title = "Dịch vụ - Eco Trips"
+url = "/service/:type?"
+layout = "ecotrip"
+meta_description = "Dịch vụ của Eco Trips: đặt phòng, vé tham quan, tour VIP, thiết kế lịch trình riêng và tư vấn du lịch xanh."
+==
+use Ecotrip\Booking\Models\Service;
+use Ecotrip\Booking\Models\ServiceType;
+
+function onStart()
+{
+    $activeType = $this->param('type');
+
+    $serviceTypes = ServiceType::query()
+        ->orderBy('id')
+        ->get();
+
+    $validTypeCodes = $serviceTypes->pluck('code')->all();
+    if (!$activeType || !in_array($activeType, $validTypeCodes, true)) {
+        $activeType = null;
+    }
+
+    $servicesQuery = Service::query()
+        ->where('status', 'published');
+
+    if ($activeType) {
+        $servicesQuery->where('service_type', $activeType);
+    }
+
+    $services = $servicesQuery
+        ->orderByDesc('is_featured')
+        ->orderByDesc('id')
+        ->paginate(12);
+
+    $this['serviceTypes'] = $serviceTypes;
+    $this['activeType'] = $activeType;
+    $this['activeTypeName'] = $activeType ? optional($serviceTypes->firstWhere('code', $activeType))->name : null;
+    $this['services'] = $services;
+}
+==
+<section class="section section-gradient section-wave-bottom hero-split relative w-full min-h-[60vh] flex items-center justify-center pt-24 pb-24 px-margin-desktop overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img
+            alt="Dịch vụ du lịch Eco Trips"
+            class="w-full h-full object-cover"
+            src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2400&auto=format&fit=crop"
+        />
+        <div class="absolute inset-0 bg-gradient-hero mix-blend-multiply opacity-60"></div>
+        <div class="absolute inset-0 bg-surface/30 backdrop-blur-[2px]"></div>
+    </div>
+    <div class="relative z-10 max-w-max-width mx-auto flex flex-col items-center text-center text-on-primary">
+        <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#cccb31]/20 text-[#cccb31] backdrop-blur-md border border-[#cccb31]/30 font-label-sm text-label-sm uppercase tracking-wider mb-8">
+            <span class="material-symbols-outlined text-[16px] mr-2">travel_explore</span> Dịch vụ
+        </span>
+        <h1 class="font-display-lg text-display-lg md:text-[64px] md:leading-[76px] text-white font-bold mb-6 max-w-4xl drop-shadow-lg">Dịch vụ của Eco Trips</h1>
+        <p class="font-body-lg text-body-lg text-white/90 mb-10 max-w-2xl mx-auto drop-shadow-md">
+            Từ đặt phòng, vé tham quan đến tour trọn gói và lịch trình thiết kế riêng — chúng tôi đồng hành để chuyến đi của bạn an toàn, tối ưu và nhiều trải nghiệm.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+            <a class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-primary text-white font-label-sm text-label-sm uppercase tracking-wider hover:shadow-float transition-all duration-300 hover:-translate-y-1" href="#services">
+                Xem dịch vụ
+            </a>
+            <a class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white text-dark-blue font-label-sm text-label-sm uppercase tracking-wider hover:bg-surface-bright transition-all duration-300" href="{{ 'home'|page|localeUrl(activeLocale) }}#contact">
+                Nhận tư vấn miễn phí
+            </a>
+        </div>
+    </div>
+    <div aria-hidden="true" class="hero-wave-divider">
+        <svg preserveAspectRatio="none" viewBox="0 0 1440 140" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 60C95 45 170 48 254 60C353 74 420 74 513 58C620 40 724 34 843 45C958 56 1010 75 1114 62C1213 50 1298 40 1440 56V140H0V60Z" fill="#f7fbee"></path>
+            <path d="M72 49C174 39 240 64 342 63C456 62 540 31 658 34C792 38 873 66 1008 67C1134 68 1190 40 1336 46" fill="none" opacity="0.38" stroke="#181d15" stroke-linecap="round" stroke-width="1"></path>
+            <path d="M116 57C233 53 300 72 421 68C530 64 600 43 717 45C840 47 919 75 1048 76C1175 76 1240 55 1360 58" fill="none" opacity="0.26" stroke="#181d15" stroke-linecap="round" stroke-width="1"></path>
+        </svg>
+    </div>
+</section>
+
+<main class="main-flow">
+    <div class="flow-blob flow-blob-1" aria-hidden="true"></div>
+    <div class="flow-blob flow-blob-2" aria-hidden="true"></div>
+    <div class="flow-blob flow-blob-3" aria-hidden="true"></div>
+    <div class="flow-blob flow-blob-4" aria-hidden="true"></div>
+
+    {% partial 'home/service.htm' %}
+
+    <section class="section soft-section px-margin-desktop " style="z-index:9;">
+   
+
+        <div class="max-w-max-width mx-auto">
+            <div class="mt-12 bg-white border border-black/10 rounded-[28px] p-6 md:p-10 shadow-float flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div class="max-w-2xl">
+                     
+                    <h3 class="font-title-md text-title-md text-[#0b1f24] mb-2">Bạn cần lịch trình thiết kế riêng?</h3>
+                    <p class="font-body-md text-body-md text-[#173a40] font-medium">Gửi thời gian dự kiến, số người, ngân sách và sở thích. Eco Trips sẽ đề xuất phương án phù hợp và tối ưu chi phí.</p>
+                </div>
+                <a class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#004ba0] text-white font-label-sm text-label-sm uppercase tracking-wider shadow-ambient hover:shadow-float transition-all duration-300 hover:-translate-y-1 whitespace-nowrap" href="{{ 'home'|page|localeUrl(activeLocale) }}#contact">
+                    Nhận tư vấn <span class="material-symbols-outlined ml-2">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<style>
+    .main-flow section {
+        position: relative;
+        z-index: 999 !important;
+    }
+</style>

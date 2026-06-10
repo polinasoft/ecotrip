@@ -1,0 +1,8 @@
+name: Trang chủ
+form: ~/plugins/ecotrip/page/models/homepagehero/fields.yaml
+modelClass: Ecotrip\Page\Models\HomepageHero
+defaultRedirect: ecotrip/page/homepage
+
+update:
+    redirect: ecotrip/page/homepage
+    redirectClose: ecotrip/page/homepage

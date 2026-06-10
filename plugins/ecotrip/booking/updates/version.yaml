@@ -1,0 +1,8 @@
+1.0.1:
+    - 'First version of Booking'
+    - create_services_table.php
+    - create_bookings_table.php
+
+1.0.2:
+    - 'Add service types'
+    - create_service_types_table.php

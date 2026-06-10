@@ -1,0 +1,13 @@
+columns:
+    code:
+        label: Mã
+        searchable: true
+
+    name:
+        label: Tên
+        searchable: true
+
+    updated_at:
+        label: Cập nhật
+        type: datetime
+

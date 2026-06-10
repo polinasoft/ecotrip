@@ -1,0 +1,61 @@
+[staticMenu]
+code = "menu"
+
+[viewBag]
+snippetProperties[0][id] = -1
+==
+<?php
+
+?>
+==
+<header class="site-header bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl docked full-width top-0 sticky shadow-sm hover:shadow-md transition-shadow duration-300 z-50">
+  <div class="site-header-inner flex justify-between items-center px-margin-desktop py-4 max-w-max-width mx-auto w-full z-50">
+    <a class="flex items-center gap-2" href="{{ 'home'|page }}">
+      <img
+        alt="Eco Trips Logo"
+        class="site-logo h-12 w-auto object-contain"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPTPV2Kri4ux_LlsPEN4C6Clipa9IhioaDFs0bsBlwux_yhTbuSc1pg38oMc-DEdEbiyltbRpYPrtDskqLa0vbtPlM5QJ7IXWSb7UR9xLCiwtKMnVIOsLGaIjS8OyQPlg3PSrhPebPuzpPG4_8FO6-J0XDZFf36OmXKKbRUFJeQd5_wdVhL6GrkIIbLSJR7YtnBj1y6bhdOQ9gY3mNeMlVIgo3MpWL7Taz-TQlC8CvSnRl2Y3oYFeyCRCNjadqUNr1DQHWxHLxfg"
+      />
+    </a>
+    <nav class="site-nav hidden md:flex items-center gap-8">
+      {% for item in staticMenu.menuItems %}
+        <a class="{{ item.isActive ? 'text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1' : 'text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors' }} font-label-sm text-label-sm uppercase tracking-wider" href="{{ item.url }}">
+          {{ item.title }}
+        </a>
+      {% endfor %}
+    </nav>
+    <div class="site-header-actions hidden md:flex items-center gap-3">
+      <div class="language-switcher" data-language-switcher>
+        <button aria-expanded="false" class="language-toggle" data-language-toggle type="button">
+          <span class="language-flag" data-language-flag>🇻🇳</span>
+          <span data-language-current>VI</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="language-menu" data-language-menu>
+          <button class="is-active" data-flag="🇻🇳" data-lang="VI" type="button"><span>🇻🇳</span> Tiếng Việt</button>
+          <button data-flag="🇬🇧" data-lang="EN" type="button"><span>🇬🇧</span> English</button>
+        </div>
+      </div>
+      <a
+        class="site-header-cta inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-on-primary hover:bg-primary-container/90 transition-all font-label-sm text-label-sm uppercase tracking-wider"
+        href="#contact"
+      >
+        Tư vấn ngay
+      </a>
+    </div>
+    <button aria-controls="mobileMenu" aria-expanded="false" class="site-menu-button md:hidden text-on-surface p-2 rounded-full hover:bg-surface-variant transition-colors" id="mobileMenuButton" type="button">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+  <nav class="site-mobile-menu md:hidden" id="mobileMenu">
+    {% for item in staticMenu.menuItems %}
+      <a class="{{ item.isActive ? 'is-active' : '' }}" href="{{ item.url }}">{{ item.title }}</a>
+    {% endfor %}
+    <div class="mobile-language-options" data-language-switcher>
+      <span>Ngôn ngữ</span>
+      <button class="is-active" data-flag="🇻🇳" data-lang="VI" type="button"><span>🇻🇳</span> VI</button>
+      <button data-flag="🇬🇧" data-lang="EN" type="button"><span>🇬🇧</span> EN</button>
+    </div>
+  </nav>
+  <div class="h-[1px] w-full bg-surface-container-low/60 backdrop-blur-md"></div>
+</header>

@@ -1,0 +1,18 @@
+.blogeditorjs__holder {
+  min-height: 520px;
+  border: 1px solid #e5e9ec;
+  background: #fff;
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+
+.blogeditorjs__more {
+  border-top: 2px dashed #e5e9ec;
+  border-bottom: 2px dashed #e5e9ec;
+  padding: 10px 0;
+  text-align: center;
+  color: #7f8c8d;
+  font-weight: 600;
+  user-select: none;
+}
+

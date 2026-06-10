@@ -1,0 +1,14 @@
+fields:
+    name:
+        label: Tên loại dịch vụ
+        type: text
+        span: full
+
+    background_image:
+        label: Hình nền
+        type: fileupload
+        mode: image
+        imageWidth: 300
+        imageHeight: 200
+        span: full
+

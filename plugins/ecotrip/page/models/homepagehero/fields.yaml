@@ -1,0 +1,104 @@
+fields:
+    title:
+        label: Tiêu đề hero
+        type: textarea
+        size: small
+        span: full
+
+    description:
+        label: Mô tả
+        type: textarea
+        size: large
+        span: full
+
+tabs:
+    fields:
+        badge_primary_text:
+            tab: Badge
+            label: Badge 1 - Nội dung
+            span: auto
+
+        badge_primary_icon:
+            tab: Badge
+            label: Badge 1 - Icon material
+            span: auto
+
+        badge_secondary_text:
+            tab: Badge
+            label: Badge 2 - Nội dung
+            span: auto
+
+        badge_secondary_icon:
+            tab: Badge
+            label: Badge 2 - Icon material
+            span: auto
+
+        primary_button_label:
+            tab: Nut bam
+            label: Nút chính - Tiêu đề
+            span: auto
+
+        primary_button_url:
+            tab: Nut bam
+            label: Nút chính - Link
+            span: auto
+
+        secondary_button_label:
+            tab: Nut bam
+            label: Nút phụ - Tiêu đề
+            span: auto
+
+        secondary_button_url:
+            tab: Nut bam
+            label: Nút phụ - Link
+            span: auto
+
+        stat_one_value:
+            tab: Chi so
+            label: Chỉ số 1 - Giá trị
+            span: auto
+
+        stat_one_label:
+            tab: Chi so
+            label: Chỉ số 1 - Mô tả
+            span: auto
+
+        stat_two_value:
+            tab: Chi so
+            label: Chỉ số 2 - Giá trị
+            span: auto
+
+        stat_two_label:
+            tab: Chi so
+            label: Chỉ số 2 - Mô tả
+            span: auto
+
+        stat_three_value:
+            tab: Chi so
+            label: Chỉ số 3 - Giá trị
+            span: auto
+
+        stat_three_label:
+            tab: Chi so
+            label: Chỉ số 3 - Mô tả
+            span: auto
+
+        hero_image:
+            tab: Hình ảnh
+            label: Upload ảnh hero
+            type: fileupload
+            mode: image
+            imageWidth: 300
+            imageHeight: 200
+            span: full
+
+        image_url:
+            tab: Hình ảnh
+            label: Link ảnh fallback
+            comment: Được dùng nếu chưa upload ảnh trong backend.
+            span: full
+
+        image_alt:
+            tab: Hình ảnh
+            label: Alt ảnh
+            span: full

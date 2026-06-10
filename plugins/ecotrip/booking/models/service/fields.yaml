@@ -1,0 +1,719 @@
+fields:
+    name:
+        label: Tên
+        span: left
+        type: text
+
+    slug:
+        label: Slug
+        span: right
+        type: text
+        preset:
+            field: name
+            type: slug
+
+    service_type:
+        label: Loại dịch vụ
+        span: left
+        type: dropdown
+
+    status:
+        label: Trạng thái
+        span: right
+        type: dropdown
+
+    is_featured:
+        label: Nổi bật
+        span: left
+        type: switch
+        default: 0
+
+tabs:
+    fields:
+        short_description:
+            tab: Nội dung
+            label: Mô tả ngắn
+            type: textarea
+            size: tiny
+            span: full
+
+        description:
+            tab: Nội dung
+            label: Mô tả chi tiết
+            type: richeditor
+            size: huge
+            span: full
+
+        gallery:
+            tab: Hình ảnh
+            label: Ảnh
+            type: fileupload
+            mode: image
+            imageWidth: 300
+            imageHeight: 200
+            span: full
+
+        tags:
+            tab: Phân loại
+            label: Tags
+            type: taglist
+            separator: comma
+            mode: array
+            span: full
+
+        amenities:
+            tab: Phân loại
+            label: Tiện ích
+            type: taglist
+            separator: comma
+            mode: array
+            span: full
+
+        address:
+            tab: Địa điểm
+            label: Địa chỉ
+            type: text
+            span: full
+
+        city:
+            tab: Địa điểm
+            label: Tỉnh/Thành
+            type: text
+            span: left
+
+        district:
+            tab: Địa điểm
+            label: Quận/Huyện
+            type: text
+            span: right
+
+        lat:
+            tab: Địa điểm
+            label: Latitude
+            type: number
+            span: left
+
+        lng:
+            tab: Địa điểm
+            label: Longitude
+            type: number
+            span: right
+
+        rating_avg:
+            tab: Đánh giá
+            label: Điểm trung bình
+            type: number
+            span: left
+
+        rating_count:
+            tab: Đánh giá
+            label: Số lượt đánh giá
+            type: number
+            span: right
+
+        base_price:
+            tab: Giá
+            label: Giá cơ bản
+            type: number
+            span: left
+
+        sale_price:
+            tab: Giá
+            label: Giá khuyến mãi
+            type: number
+            span: right
+
+        price_type:
+            tab: Giá
+            label: Loại giá
+            type: dropdown
+            span: left
+
+        currency:
+            tab: Giá
+            label: Tiền tệ
+            type: text
+            span: right
+
+        min_quantity:
+            tab: Giá
+            label: Min đặt
+            type: number
+            span: left
+
+        max_quantity:
+            tab: Giá
+            label: Max đặt
+            type: number
+            span: right
+
+        cutoff_hours:
+            tab: Giá
+            label: Ngừng nhận trước (giờ)
+            type: number
+            span: left
+
+        deposit_type:
+            tab: Chính sách
+            label: Đặt cọc
+            type: dropdown
+            span: left
+
+        deposit_value:
+            tab: Chính sách
+            label: Giá trị đặt cọc
+            type: number
+            span: right
+            trigger:
+                action: show
+                field: deposit_type
+                condition: value[fixed][percent]
+
+        cancellation_policy:
+            tab: Chính sách
+            label: Chính sách huỷ/đổi
+            type: textarea
+            size: small
+            span: full
+
+        blackout_dates:
+            tab: Chính sách
+            label: Ngày không nhận (blackout)
+            type: taglist
+            separator: comma
+            mode: array
+            span: full
+
+        checkin_from:
+            tab: Lưu trú
+            label: Check-in từ
+            type: datepicker
+            mode: time
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment][hotel_room]
+
+        checkin_to:
+            tab: Lưu trú
+            label: Check-in đến
+            type: datepicker
+            mode: time
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment][hotel_room]
+
+        checkout_time:
+            tab: Lưu trú
+            label: Check-out
+            type: datepicker
+            mode: time
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment][hotel_room]
+
+        max_adults:
+            tab: Lưu trú
+            label: Người lớn tối đa
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment][hotel_room]
+
+        max_children:
+            tab: Lưu trú
+            label: Trẻ em tối đa
+            type: number
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment][hotel_room]
+
+        apartment_type:
+            tab: Căn hộ
+            label: Loại căn
+            type: text
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment]
+
+        size_m2:
+            tab: Căn hộ
+            label: Diện tích (m²)
+            type: number
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment]
+
+        bedrooms:
+            tab: Căn hộ
+            label: Phòng ngủ
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment]
+
+        bathrooms:
+            tab: Căn hộ
+            label: Phòng tắm
+            type: number
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment]
+
+        beds:
+            tab: Căn hộ
+            label: Cấu hình giường
+            type: repeater
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment]
+            form:
+                fields:
+                    bed_type:
+                        label: Loại giường
+                        span: left
+                        type: text
+                    quantity:
+                        label: Số lượng
+                        span: right
+                        type: number
+
+        house_rules:
+            tab: Căn hộ
+            label: Quy định
+            type: textarea
+            size: small
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment]
+
+        damage_deposit:
+            tab: Căn hộ
+            label: Cọc hư hại
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment]
+
+        self_checkin:
+            tab: Căn hộ
+            label: Tự nhận phòng (self check-in)
+            type: switch
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[apartment]
+
+        hotel_name:
+            tab: Khách sạn
+            label: Tên khách sạn/resort
+            type: text
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[hotel_room]
+
+        room_class:
+            tab: Khách sạn
+            label: Hạng phòng
+            type: text
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[hotel_room]
+
+        bed_type:
+            tab: Khách sạn
+            label: Loại giường
+            type: text
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[hotel_room]
+
+        meal_plan:
+            tab: Khách sạn
+            label: Gói ăn
+            type: dropdown
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[hotel_room]
+
+        refundable:
+            tab: Khách sạn
+            label: Hoàn huỷ
+            type: switch
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[hotel_room]
+
+        extra_bed_fee:
+            tab: Khách sạn
+            label: Phụ thu extra bed
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[hotel_room]
+
+        child_pricing:
+            tab: Khách sạn
+            label: Giá trẻ em theo tuổi
+            type: repeater
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[hotel_room]
+            form:
+                fields:
+                    from_age:
+                        label: Từ tuổi
+                        span: left
+                        type: number
+                    to_age:
+                        label: Đến tuổi
+                        span: right
+                        type: number
+                    price:
+                        label: Giá
+                        span: left
+                        type: number
+                    note:
+                        label: Ghi chú
+                        span: right
+                        type: text
+
+        duration_minutes:
+            tab: Tour
+            label: Thời lượng (phút)
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+
+        start_time:
+            tab: Tour
+            label: Giờ bắt đầu
+            type: datepicker
+            mode: time
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+
+        end_time:
+            tab: Tour
+            label: Giờ kết thúc (dự kiến)
+            type: datepicker
+            mode: time
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+
+        capacity:
+            tab: Tour
+            label: Số chỗ tối đa
+            type: number
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+
+        pickup_points:
+            tab: Tour
+            label: Điểm đón
+            type: repeater
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+            form:
+                fields:
+                    name:
+                        label: Tên điểm đón
+                        span: left
+                        type: text
+                    note:
+                        label: Ghi chú
+                        span: right
+                        type: text
+
+        itinerary:
+            tab: Tour
+            label: Lịch trình
+            type: repeater
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+            form:
+                fields:
+                    time:
+                        label: Thời gian
+                        span: left
+                        type: text
+                    title:
+                        label: Tiêu đề
+                        span: right
+                        type: text
+                    description:
+                        label: Mô tả
+                        span: full
+                        type: textarea
+                        size: tiny
+
+        includes:
+            tab: Tour
+            label: Bao gồm
+            type: taglist
+            separator: comma
+            mode: array
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+
+        excludes:
+            tab: Tour
+            label: Không bao gồm
+            type: taglist
+            separator: comma
+            mode: array
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+
+        min_age:
+            tab: Tour
+            label: Độ tuổi tối thiểu
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+
+        health_requirements:
+            tab: Tour
+            label: Yêu cầu sức khoẻ
+            type: textarea
+            size: tiny
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+
+        price_adult:
+            tab: Tour
+            label: Giá người lớn
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+
+        price_child:
+            tab: Tour
+            label: Giá trẻ em
+            type: number
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+
+        price_infant:
+            tab: Tour
+            label: Giá em bé
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[tour]
+
+        ticket_types:
+            tab: Vé
+            label: Loại vé
+            type: repeater
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[ticket]
+            form:
+                fields:
+                    code:
+                        label: Mã loại vé
+                        span: left
+                        type: text
+                    label:
+                        label: Tên hiển thị
+                        span: right
+                        type: text
+                    condition:
+                        label: Điều kiện (tuổi/chiều cao)
+                        span: full
+                        type: text
+                    price:
+                        label: Giá
+                        span: left
+                        type: number
+
+        validity_type:
+            tab: Vé
+            label: Hiệu lực
+            type: dropdown
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[ticket]
+
+        valid_from:
+            tab: Vé
+            label: Từ ngày
+            type: datepicker
+            mode: date
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[ticket]
+
+        valid_to:
+            tab: Vé
+            label: Đến ngày
+            type: datepicker
+            mode: date
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[ticket]
+
+        time_slots:
+            tab: Vé
+            label: Khung giờ
+            type: repeater
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[ticket]
+            form:
+                fields:
+                    from:
+                        label: Từ
+                        span: left
+                        type: text
+                    to:
+                        label: Đến
+                        span: right
+                        type: text
+                    quota:
+                        label: Quota
+                        span: left
+                        type: number
+
+        last_entry_time:
+            tab: Vé
+            label: Giờ vào cửa cuối
+            type: datepicker
+            mode: time
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[ticket]
+
+        delivery_method:
+            tab: Vé
+            label: Nhận vé
+            type: dropdown
+            span: right
+            trigger:
+                action: show
+                field: service_type
+                condition: value[ticket]
+
+        redemption_info:
+            tab: Vé
+            label: Hướng dẫn đổi/nhận vé
+            type: textarea
+            size: tiny
+            span: full
+            trigger:
+                action: show
+                field: service_type
+                condition: value[ticket]
+
+        quota:
+            tab: Vé
+            label: Quota (nếu không dùng khung giờ)
+            type: number
+            span: left
+            trigger:
+                action: show
+                field: service_type
+                condition: value[ticket]
+
+        meta_title:
+            tab: SEO
+            label: Meta title
+            type: text
+            span: full
+
+        meta_description:
+            tab: SEO
+            label: Meta description
+            type: textarea
+            size: tiny
+            span: full
+

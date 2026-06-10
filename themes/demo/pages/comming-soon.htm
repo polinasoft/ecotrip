@@ -1,0 +1,153 @@
+title = "Coming Soon"
+url = "/coming-soon"
+layout = "ecotrip"
+meta_description = "Trang thông báo sắp ra mắt của Eco Trips"
+hide_header = 1
+hide_footer = 1
+==
+<section class="relative w-full min-h-screen flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 overflow-hidden font-sans">
+  <div class="absolute inset-0 z-0">
+    <img
+      alt="Biển đảo Nha Trang"
+      class="w-full h-full object-cover object-center"
+      src="https://byemyself.com/wp-content/uploads/2021/01/byemyself-nha-trang-020.jpg"
+    />
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
+  </div>
+
+  <div class="relative z-10 max-w-4xl mx-auto text-center w-full">
+    
+    <span class="inline-flex items-center px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-medium mb-8 shadow-lg">
+      <span class="material-symbols-outlined text-[18px] mr-2 text-emerald-400">schedule</span>
+      Sắp ra mắt
+    </span>
+
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 text-white drop-shadow-xl leading-tight">
+      Eco Trips sẽ quay lại với<br class="hidden sm:block" /> 
+      <span class="text-emerald-400 drop-shadow-md">diện mạo mới</span>
+    </h1>
+
+    <p class="text-base sm:text-lg md:text-xl text-gray-100 max-w-2xl mx-auto mb-12 font-light leading-relaxed drop-shadow-md">
+      Chúng tôi đang hoàn thiện website. Để lại thông tin để nhận thông báo ngay khi website chính thức hoạt động.
+    </p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto mb-14" id="countdown" aria-live="polite">
+      <div class="rounded-3xl bg-white/10 backdrop-blur-lg border border-white/20 p-6 shadow-2xl transition-transform hover:-translate-y-1">
+        <div class="text-4xl sm:text-5xl font-bold text-white mb-2 tracking-tight drop-shadow-md" data-count-days>00</div>
+        <div class="text-xs sm:text-sm uppercase tracking-widest text-emerald-400 font-medium">Ngày</div>
+      </div>
+      <div class="rounded-3xl bg-white/10 backdrop-blur-lg border border-white/20 p-6 shadow-2xl transition-transform hover:-translate-y-1">
+        <div class="text-4xl sm:text-5xl font-bold text-white mb-2 tracking-tight drop-shadow-md" data-count-hours>00</div>
+        <div class="text-xs sm:text-sm uppercase tracking-widest text-emerald-400 font-medium">Giờ</div>
+      </div>
+      <div class="rounded-3xl bg-white/10 backdrop-blur-lg border border-white/20 p-6 shadow-2xl transition-transform hover:-translate-y-1">
+        <div class="text-4xl sm:text-5xl font-bold text-white mb-2 tracking-tight drop-shadow-md" data-count-minutes>00</div>
+        <div class="text-xs sm:text-sm uppercase tracking-widest text-emerald-400 font-medium">Phút</div>
+      </div>
+      <div class="rounded-3xl bg-white/10 backdrop-blur-lg border border-white/20 p-6 shadow-2xl transition-transform hover:-translate-y-1">
+        <div class="text-4xl sm:text-5xl font-bold text-white mb-2 tracking-tight drop-shadow-md" data-count-seconds>00</div>
+        <div class="text-xs sm:text-sm uppercase tracking-widest text-emerald-400 font-medium">Giây</div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="toggleContactForm"
+      class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-emerald-500 text-white font-bold text-sm uppercase tracking-widest hover:bg-emerald-400 transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(16,185,129,0.4)]"
+      aria-expanded="false"
+      aria-controls="comingContactFormWrap"
+    >
+      <span class="material-symbols-outlined mr-2">mail</span>
+      Nhận thông báo sớm
+    </button>
+
+    <div id="comingContactFormWrap" class="hidden mt-10 max-w-xl mx-auto text-left transition-all duration-500 ease-in-out">
+      <form class="bg-white rounded-[2rem] p-8 shadow-2xl text-gray-800">
+        <h3 class="text-2xl font-bold text-center mb-6 text-gray-900">Đăng ký nhận thông tin</h3>
+        
+        <div class="space-y-4">
+          <div>
+            <label for="comingName" class="block text-sm font-semibold text-gray-700 mb-1">Họ và tên</label>
+            <input id="comingName" name="name" placeholder="Ví dụ: Nguyễn Minh Anh" type="text" class="w-full px-5 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all outline-none" required />
+          </div>
+          
+          <div>
+            <label for="comingPhone" class="block text-sm font-semibold text-gray-700 mb-1">Số điện thoại</label>
+            <input id="comingPhone" name="phone" placeholder="Ví dụ: 0901 234 567" type="tel" class="w-full px-5 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all outline-none" required />
+          </div>
+          
+          <div>
+            <label for="comingEmail" class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+            <input id="comingEmail" name="email" placeholder="Ví dụ: ban@email.com" type="email" class="w-full px-5 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all outline-none" />
+          </div>
+          
+          <div>
+            <label for="comingNote" class="block text-sm font-semibold text-gray-700 mb-1">Nhu cầu dự kiến</label>
+            <textarea id="comingNote" name="message" rows="3" placeholder="Bạn muốn đi đâu, thời gian dự kiến..." class="w-full px-5 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all outline-none resize-none"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full mt-6 bg-gray-900 hover:bg-gray-800 text-white font-bold py-4 rounded-xl transition-colors flex justify-center items-center gap-2 group">
+          Gửi thông tin 
+          <span class="material-symbols-outlined transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+{% put scripts %}
+<script>
+  (function () {
+    const toggleButton = document.getElementById('toggleContactForm');
+    const formWrap = document.getElementById('comingContactFormWrap');
+
+    if (toggleButton && formWrap) {
+      toggleButton.addEventListener('click', function () {
+        const isHidden = formWrap.classList.contains('hidden');
+        if (isHidden) {
+          formWrap.classList.remove('hidden');
+          setTimeout(() => {
+            formWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 100);
+        } else {
+          formWrap.classList.add('hidden');
+        }
+        toggleButton.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    const targetDate = new Date('2026-06-05T23:59:59+07:00').getTime();
+    const dayEl = document.querySelector('[data-count-days]');
+    const hourEl = document.querySelector('[data-count-hours]');
+    const minuteEl = document.querySelector('[data-count-minutes]');
+    const secondEl = document.querySelector('[data-count-seconds]');
+
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function renderCountdown() {
+      const now = Date.now();
+      let diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff -= days * 1000 * 60 * 60 * 24;
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * 1000 * 60 * 60;
+      const minutes = Math.floor(diff / (1000 * 60));
+      diff -= minutes * 1000 * 60;
+      const seconds = Math.floor(diff / 1000);
+
+      if (dayEl) dayEl.textContent = pad(days);
+      if (hourEl) hourEl.textContent = pad(hours);
+      if (minuteEl) minuteEl.textContent = pad(minutes);
+      if (secondEl) secondEl.textContent = pad(seconds);
+    }
+
+    renderCountdown();
+    setInterval(renderCountdown, 1000);
+  })();
+</script>
+{% endput %}

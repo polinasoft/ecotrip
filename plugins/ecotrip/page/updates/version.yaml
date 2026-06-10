@@ -1,0 +1,9 @@
+"1.0.1":
+    - Initialize Page plugin.
+    - create_homepage_heroes_table.php
+"1.0.2":
+    - Update homepage hero copy.
+    - update_homepage_hero_defaults.php
+"1.0.3":
+    - Shorten homepage hero copy.
+    - update_homepage_hero_copy_short.php

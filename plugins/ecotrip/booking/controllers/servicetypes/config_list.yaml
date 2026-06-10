@@ -1,0 +1,12 @@
+list: $/ecotrip/booking/models/servicetype/columns.yaml
+modelClass: Ecotrip\Booking\Models\ServiceType
+title: Loại dịch vụ
+recordUrl: ecotrip/booking/servicetypes/update/:id
+noRecordsMessage: backend::lang.list.no_records
+recordsPerPage: 25
+showSetup: false
+showCheckboxes: false
+toolbar:
+    search:
+        prompt: backend::lang.list.search_prompt
+

@@ -1,0 +1,17 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+name: Dịch vụ
+form: $/ecotrip/booking/models/service/fields.yaml
+modelClass: Ecotrip\Booking\Models\Service
+defaultRedirect: ecotrip/booking/services
+
+create:
+    redirect: ecotrip/booking/services/update/:id
+    redirectClose: ecotrip/booking/services
+
+update:
+    redirect: ecotrip/booking/services
+    redirectClose: ecotrip/booking/services
+

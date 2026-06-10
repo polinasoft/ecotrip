@@ -1,0 +1,13 @@
+name: Loại dịch vụ
+form: $/ecotrip/booking/models/servicetype/fields.yaml
+modelClass: Ecotrip\Booking\Models\ServiceType
+defaultRedirect: ecotrip/booking/servicetypes
+
+create:
+    redirect: ecotrip/booking/servicetypes/update/:id
+    redirectClose: ecotrip/booking/servicetypes
+
+update:
+    redirect: ecotrip/booking/servicetypes
+    redirectClose: ecotrip/booking/servicetypes
+

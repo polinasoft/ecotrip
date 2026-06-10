@@ -1,0 +1,40 @@
+columns:
+    id:
+        label: ID
+        type: number
+
+    service:
+        label: Dịch vụ
+        relation: service
+        select: name
+        searchable: true
+        sortable: false
+
+    service_type:
+        label: Loại
+        type: text
+
+    customer_name:
+        label: Khách
+        searchable: true
+
+    customer_phone:
+        label: SĐT
+        searchable: true
+
+    status:
+        label: Trạng thái
+        type: text
+
+    payment_status:
+        label: Thanh toán
+        type: text
+
+    total:
+        label: Tổng tiền
+        type: number
+
+    created_at:
+        label: Tạo lúc
+        type: datetime
+

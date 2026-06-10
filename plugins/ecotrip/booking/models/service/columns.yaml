@@ -1,0 +1,29 @@
+columns:
+    name:
+        label: Tên
+        searchable: true
+
+    slug:
+        label: Slug
+        searchable: true
+
+    service_type:
+        label: Loại
+        type: text
+        searchable: true
+
+    status:
+        label: Trạng thái
+        type: text
+
+    base_price:
+        label: Giá cơ bản
+        type: number
+
+    is_featured:
+        label: Nổi bật
+        type: switch
+
+    updated_at:
+        label: Cập nhật
+        type: datetime

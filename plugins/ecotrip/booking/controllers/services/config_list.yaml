@@ -1,0 +1,17 @@
+# ===================================
+#  List Behavior Config
+# ===================================
+
+list: $/ecotrip/booking/models/service/columns.yaml
+modelClass: Ecotrip\Booking\Models\Service
+title: Dịch vụ
+recordUrl: ecotrip/booking/services/update/:id
+noRecordsMessage: backend::lang.list.no_records
+recordsPerPage: 25
+showSetup: true
+showCheckboxes: true
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: backend::lang.list.search_prompt
+
